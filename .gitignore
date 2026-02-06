@@ -211,8 +211,4 @@ cython_debug/
 # Marimo
 marimo/_static/
 marimo/_lsp/
-<<<<<<< HEAD
 __marimo__/
-=======
-__marimo__/
->>>>>>> 744b8f9b51594a6a7c49a4756a3554714c648b9d

@@ -197,7 +197,7 @@ sqlite3 data/gmail_cleanup.db
 Edit `src/categorizer.py` and add to the category list:
 
 ```python
-- your_category: Description of category
+#- your_category: Description of category
 ```
 
 Also update the database schema in `src/database.py`.
@@ -211,8 +211,8 @@ Modify the prompt in `src/categorizer.py` to adjust categorization behavior.
 Extend the LangGraph workflow in `src/agent.py`:
 
 ```python
-workflow.add_node("your_step", your_function)
-workflow.add_edge("previous_step", "your_step")
+#workflow.add_node("your_step", your_function)
+#workflow.add_edge("previous_step", "your_step")
 ```
 
 ## Cost Estimation
