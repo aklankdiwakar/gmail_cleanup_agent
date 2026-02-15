@@ -95,7 +95,7 @@ class GmailCleanupAgent:
         )
 
         print(f"   ✓ Fetched {len(result['emails'])} emails")
-        breakpoint()
+
         return {
             **state,
             'emails_fetched': result['emails'],
@@ -117,8 +117,8 @@ class GmailCleanupAgent:
         }
 
     def categorize_emails(self, state: AgentState) -> AgentState:
-        """Step 3: Categorize emails using Claude."""
-        print(f"\n🤖 Categorizing emails with Claude...")
+        """Step 3: Categorize emails using OCI Cohere."""
+        print(f"\n🤖 Categorizing emails with OCI Cohere...")
 
         # Get uncategorized emails from database
         uncategorized = self.db.get_uncategorized_emails(limit=state['batch_size'])

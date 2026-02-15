@@ -34,15 +34,23 @@ def main():
 
     try:
         # Get configuration
-        anthropic_key = os.getenv('ANTHROPIC_API_KEY')
+        oci_compartment_id = os.getenv('OCI_COMPARTMENT_ID')
+        oci_service_endpoint = os.getenv('OCI_SERVICE_ENDPOINT')
+        oci_auth_profile = os.getenv('OCI_AUTH_PROFILE', 'DEFAULT')
         gmail_creds = os.getenv('GMAIL_CREDENTIALS_PATH', 'config/credentials.json')
         db_path = os.getenv('DATABASE_PATH', 'data/gmail_cleanup.db')
 
-        if not anthropic_key:
-            cli.show_error("ANTHROPIC_API_KEY not found in environment")
-            cli.console.print("\nPlease set your API key:")
+        if not oci_compartment_id:
+            cli.show_error("OCI_COMPARTMENT_ID not found in environment")
+            cli.console.print("\nPlease set your OCI configuration:")
             cli.console.print("1. Copy .env.example to .env")
-            cli.console.print("2. Add your Anthropic API key")
+            cli.console.print("2. Add your OCI_COMPARTMENT_ID")
+            cli.console.print("3. Add your OCI_SERVICE_ENDPOINT")
+            cli.console.print("4. Set OCI_AUTH_PROFILE (from ~/.oci/config)")
+            return 1
+
+        if not oci_service_endpoint:
+            cli.show_error("OCI_SERVICE_ENDPOINT not found in environment")
             return 1
 
         if not Path(gmail_creds).exists():
@@ -58,7 +66,11 @@ def main():
         cli.console.print("\n[bold]Initializing components...[/bold]")
 
         gmail = GmailClient(gmail_creds)
-        categorizer = EmailCategorizer(anthropic_key)
+        categorizer = EmailCategorizer(
+            compartment_id=oci_compartment_id,
+            service_endpoint=oci_service_endpoint,
+            auth_profile=oci_auth_profile
+        )
         db = EmailDatabase(db_path)
         agent = GmailCleanupAgent(gmail, categorizer, db)
 
